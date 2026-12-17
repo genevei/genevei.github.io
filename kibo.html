@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html><head><title>HESL</title></head><body><canvas id="canvas" height="751" width="751"></canvas><div style="float:right;justify:center;border:1px solid black;"><button onclick="update()" type="button">Step</button><button onclick="upd=1-upd;" type="button" id="play">Play / Pause</button><br>Output:<br><textarea></textarea></div><script>
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+const rows=50;
+const cols=50;
+const playb=document.getElementById("play");
+const arro=["→","↓","←","↑"]
+let tim=0;
+let dir=0; //0: l, 1: d, 2: r, 3: u
+let upd=0;
+let pointx=0;
+let pointy=0;
+function drawg(){
+    for (y=0;y<cols;y++){
+	    for (x=0;x<rows;x++){
+		    if (board[y][x]===1){
+				ctx.fillStyle="black";
+			} else if (x===pointx&&y===pointy){
+				ctx.fillStyle="#7f0000";
+			} else {
+				ctx.fillStyle="white";
+			}
+		    ctx.fillRect(x*15+1,y*15+1,14,14);
+			if (x===pointx&&y===pointy){
+				ctx.fillStyle="white";
+				ctx.fillText(arro[dir],x*15+5,y*15+10);
+			}
+		}
+	}
+}
+function randgrid(d){
+    let arr=[];
+	for (let i=0; i<rows; i++){
+	    let row=[];
+	    for (let j=0; j<cols; j++){
+		    row.push(Math.random() < d ? 0 : 1);
+		}
+		arr.push(row);
+	}
+	return arr;
+}
+function update(){
+    for (y=tim;y<=cols-1;y+=2){
+	    for (x=tim;x<=rows-1;x+=2){
+		    sq1=board[y][x];
+			sq2=board[y][(x+1)%cols];
+			sq3=board[(y+1)%rows][x];
+			sq4=board[(y+1)%rows][(x+1)%cols];
+			if (sq1+sq2+sq3+sq4===1){
+			    board[y][x]=sq3;
+				board[y][(x+1)%cols]=sq1;
+				board[(y+1)%rows][x]=sq4;
+				board[(y+1)%rows][(x+1)%cols]=sq2;
+			}
+		}
+	}
+	tim=1-tim;
+	switch (dir){
+		case 0:
+			pointx=((pointx+1)%cols);
+			break;
+		case 1:
+			pointy=((pointy+1)%rows);
+			break;
+		case 2:
+			pointx=((pointx-1)%cols);
+			if (pointx===-1){
+				pointx=cols-1;
+			}
+			break;
+		case 3:
+			pointy=((pointy-1)%rows);
+			if (pointy===-1){
+				pointy=rows-1;
+			}
+			break;
+	}
+	if (board[pointy][pointx]===1){
+		dir=(dir+1)%4;
+	}
+}
+function draw(){
+    ctx.fillStyle="black";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+	drawg();
+	if (upd){
+	    update();
+	}
+	requestAnimationFrame(draw);
+}
+let board=randgrid(0.95);
+draw();
+</script></body></html>
