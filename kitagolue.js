@@ -1,5 +1,5 @@
-const objs=["xs25_31e808ogkczw359a6","cila84koz06a953","xs26_0ca9eg8oz69bq23","0ca9lmz699r443","0mll2zo9go3qic","xs27_2llm86picz012453","8kic0ciarzx359a6","ml5a4oz1248c1d96","xs28_031km92sgz6a870643","0md1u08u156z122611","4a9bq2koz255d443","64k69riiczw11x6513","8u1j8bbgz34a9611","g8eh5m88gz121ei871","xs29_35s2koz259c5iq23","g88b9m44oz122bkl91","xs30_0ggm9jqik8z12430eio","0j96o6icz1qa2t5zw11","354kb9aczxdd0e913","ci6k9bo8a6zw11x23156","g88cimgu156z123c96","g88mlhe8gz121eia611","xs31_g886ll2zdlhjk9zx66","2530f9a4zxgbhd59a4zy01","39eg6t1eoz0178a511","xs32_0ca9b871zra1t552z011","39egmi4oz699607853","69bqa4ogka4zwmk452zw11","ca9lmz354no3qic","caaj2ac0s4ozw17897011","ciabaicz8kiricz066","xmll2z8eh6o5d96zw121"];
-const upd="Accurate as of 21 Dec '26, 07:43 UTC+2"
+const objs=["xs25_31e808ogkczw359a6","cila84koz06a953","xs26_0ca9lmz699r443","xs27_2llm86picz012453","ml5a4oz1248c1d96","xs28_g8eh5m88gz121ei871","xs30_0j96o6icz1qa2t5zw11","354kb9aczxdd0e913","ci6k9bo8a6zw11x23156","xs31_g886ll2zdlhjk9zx66","2530f9a4zxgbhd59a4zy01","xs32_39egmi4oz699607853","69bqa4ogka4zwmk452zw11","ca9lmz354no3qic","caaj2ac0s4ozw17897011"];
+const upd="Accurate as of 25 Dec '26, 14:18 UTC+2"
 const cnv=document.getElementById("canvas");
 const ctx=canvas.getContext("2d");
 let mousx=0;
