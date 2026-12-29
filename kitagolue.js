@@ -1,5 +1,5 @@
 const objs=["xs25_31e808ogkczw359a6","xs27_2llm86picz012453","ml5a4oz1248c1d96","xs28_g8eh5m88gz121ei871","xs30_0j96o6icz1qa2t5zw11","xs31_g886ll2zdlhjk9zx66"];
-const upd="Accurate as of 29 Dec '26, 08:31 UTC+2"
+const upd="Accurate as of 29 Dec '26, 22:00 UTC+2"
 const cnv=document.getElementById("canvas");
 const ctx=canvas.getContext("2d");
 let mousx=0;
