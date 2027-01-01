@@ -39,7 +39,7 @@ Let's break down a line that searches for a synthesis of this object:
 
 ``
 --target xs24_25is0ggz254210254ko
-`` - Telling Stomp what still life(s) to synthesise is easy: use the ``target`` argument foreone object, and ``target-file`` (and the name of the file) for multiple.
+`` - Telling Stomp what still life(s) to synthesise is easy: use the ``target`` argument for one object, and ``target-file`` (and the name of the file) for multiple.
 
 ``
 --accept-first
